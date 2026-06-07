@@ -1,5 +1,6 @@
+import { content } from '../content'
 import type { Card } from '../game/types'
-import { COLOUR_HEX, COLOUR_LABELS, OBJECT_LABELS } from '../game/deck'
+import { COLOUR_LABELS, OBJECT_LABELS } from '../game/deck'
 import { ObjectIcon } from '../icons'
 
 interface CardViewProps {
@@ -18,10 +19,12 @@ export function CardView({ card, disabled, onSelect }: CardViewProps) {
     <button
       type="button"
       className={`card ${faceUp ? 'is-faceup' : ''} ${matched ? 'is-matched' : ''}`}
-      style={{ '--card-colour': COLOUR_HEX[card.colour] } as React.CSSProperties}
+      style={
+        { '--card-colour': `var(--colour-${card.colour})` } as React.CSSProperties
+      }
       onClick={() => onSelect(card.id)}
       disabled={disabled || matched || faceUp}
-      aria-label={faceUp || matched ? label : 'Face-down card'}
+      aria-label={faceUp || matched ? label : content.ui.faceDownLabel}
     >
       <span className="card__inner">
         <span className="card__face card__back" aria-hidden="true" />

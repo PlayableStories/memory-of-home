@@ -85,7 +85,26 @@ the bottom card row) off-screen.
 
 Added project documentation: rewrote `README.md` (idea, design-at-a-glance, how to play,
 install/run, structure), split the full design out into `GDD.md`, and started this
-`DEVLOG.md`.
+`DEVLOG.md`. Added preview + story screenshots to the README. Made the repo public.
+
+## 2026-06-07 — Forking reference (Level 1 + Level 2)
+
+Mirrored `boardroom-game`'s two-tier forking model so others can borrow the partial-matching
+mechanic. Done as two branches, one per level.
+
+- **Level 1 — Re-skin (branch `forking/level-1-reskin`).** Consolidated all player-facing
+  text + the deck into a single editable `src/content.ts`, and all visuals (palette, card
+  colours as `--colour-<id>`, fonts) into `src/theme.css`. Refactored `types`/`deck`/`stories`,
+  the components, `App.tsx` and `main.tsx` to read from those files — behaviour unchanged
+  (verified by screenshot + no console errors). `ObjectType`/`ColourType` are now derived from
+  `content.ts`. The mechanic (`logic.ts`, the state machine, timings) was left untouched.
+  Added `scripts/validate-content.ts` (`npm run validate`) and `scripts/test-logic.ts`
+  (`npm run test`) — `tsx` is now a devDependency. Wrote `FORKING.md` (the re-skin guide) and
+  added a README "Fork it" section.
+- **Level 2 — Rebuild with AI (branch `forking/level-2-reference-prompt`).** Added
+  `REFERENCE_PROMPT.md`: a self-contained, paste-into-any-AI-builder prompt to recreate the
+  game on any stack, with required mechanics, the two-file architecture, starter content, a
+  done definition, a confirmation step, and a platform-notes table.
 
 ---
 
@@ -100,6 +119,8 @@ install/run, structure), split the full design out into `GDD.md`, and started th
 | Story text | Per-object + per-colour fragments | Richest variety the GDD supports |
 | Dead-end handling | Graceful end, no restriction | Matches no-fail philosophy; on-theme |
 | Removed-card slots | Kept empty (no reflow) | Stable positions aid memory |
+| Fork architecture | Consolidated `content.ts` + `theme.css` | Re-skin without engine code; lighter than a markdown parser |
+| Icons in a fork | Keep SVG, document swapping | Preserves the line-art aesthetic; emoji shown as an easy alternative |
 
 ## Open items / ideas to revisit
 

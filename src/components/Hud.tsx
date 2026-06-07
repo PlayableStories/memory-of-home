@@ -1,3 +1,4 @@
+import { content } from '../content'
 import type { Phase } from '../game/types'
 
 interface HudProps {
@@ -8,17 +9,20 @@ interface HudProps {
 }
 
 export function Hud({ phase, moves, matchedPairs, totalPairs }: HudProps) {
+  const { ui } = content
   return (
     <header className="hud">
-      <h1 className="hud__title">Memory of Home</h1>
+      <h1 className="hud__title">{content.title}</h1>
       {phase === 'playing' || phase === 'story' ? (
         <p className="hud__stats">
-          <span>{matchedPairs} / {totalPairs} remembered</span>
+          <span>{matchedPairs} / {totalPairs} {ui.remembered}</span>
           <span className="hud__dot" aria-hidden="true">·</span>
-          <span>{moves} {moves === 1 ? 'turn' : 'turns'}</span>
+          <span>
+            {moves} {moves === 1 ? ui.turnSingular : ui.turnPlural}
+          </span>
         </p>
       ) : (
-        <p className="hud__subtitle">a game of partial memory</p>
+        <p className="hud__subtitle">{content.tagline}</p>
       )}
     </header>
   )

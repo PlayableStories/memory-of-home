@@ -6,20 +6,7 @@
   margin: 0;
 }
 
-:root {
-  --bg: #15151a;
-  --bg-soft: #1e1e25;
-  --ink: #ece9e2;
-  --ink-dim: #9a978f;
-  --card-back: #2a2a33;
-  --card-back-edge: #3a3a45;
-  --accent: #d9d4c8;
-
-  --gap: clamp(0.4rem, 1.6vw, 0.85rem);
-  --radius: clamp(0.5rem, 1.6vw, 0.9rem);
-
-  color-scheme: dark;
-}
+/* Design tokens (palette, fonts, card colours) live in theme.css. */
 
 html,
 body,
@@ -28,9 +15,9 @@ body,
 }
 
 body {
-  background: radial-gradient(circle at 50% 18%, #20202a 0%, var(--bg) 70%);
+  background: radial-gradient(circle at 50% 18%, var(--bg-glow) 0%, var(--bg) 70%);
   color: var(--ink);
-  font-family: 'Georgia', 'Iowan Old Style', 'Times New Roman', serif;
+  font-family: var(--font-serif);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

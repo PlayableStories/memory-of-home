@@ -1,0 +1,30 @@
+export type ObjectType =
+  | 'house'
+  | 'trees'
+  | 'dog'
+  | 'table'
+  | 'suitcase'
+  | 'photobook'
+
+export type ColourType = 'yellow' | 'blue' | 'red' | 'grey'
+
+export type CardState = 'faceup' | 'facedown' | 'matched'
+
+export type Phase = 'preview' | 'playing' | 'story' | 'end'
+
+export interface Card {
+  id: string
+  object: ObjectType
+  colour: ColourType
+  state: CardState
+}
+
+/** Which dimension a pair matched on, or null if it did not match. */
+export type MatchKind = 'object' | 'colour' | null
+
+/** Details of the most recent successful match, used by the story overlay. */
+export interface MatchInfo {
+  kind: Exclude<MatchKind, null>
+  object: ObjectType
+  colour: ColourType
+}

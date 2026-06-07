@@ -1,0 +1,15 @@
+# dependencies
+node_modules
+
+# build output
+dist
+*.tsbuildinfo
+
+# verification artifacts (screenshots generated during local testing)
+screenshots
+
+# local / editor / OS
+*.local
+.DS_Store
+.vscode
+.idea

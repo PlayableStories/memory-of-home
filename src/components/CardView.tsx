@@ -1,0 +1,36 @@
+import type { Card } from '../game/types'
+import { COLOUR_HEX, COLOUR_LABELS, OBJECT_LABELS } from '../game/deck'
+import { ObjectIcon } from '../icons'
+
+interface CardViewProps {
+  card: Card
+  disabled: boolean
+  onSelect: (id: string) => void
+}
+
+export function CardView({ card, disabled, onSelect }: CardViewProps) {
+  const faceUp = card.state === 'faceup'
+  const matched = card.state === 'matched'
+
+  const label = `${COLOUR_LABELS[card.colour]} ${OBJECT_LABELS[card.object]}`
+
+  return (
+    <button
+      type="button"
+      className={`card ${faceUp ? 'is-faceup' : ''} ${matched ? 'is-matched' : ''}`}
+      style={{ '--card-colour': COLOUR_HEX[card.colour] } as React.CSSProperties}
+      onClick={() => onSelect(card.id)}
+      disabled={disabled || matched || faceUp}
+      aria-label={faceUp || matched ? label : 'Face-down card'}
+    >
+      <span className="card__inner">
+        <span className="card__face card__back" aria-hidden="true" />
+        <span className="card__face card__front">
+          <span className="card__icon">
+            <ObjectIcon object={card.object} />
+          </span>
+        </span>
+      </span>
+    </button>
+  )
+}

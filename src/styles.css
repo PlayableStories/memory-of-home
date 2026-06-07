@@ -41,12 +41,16 @@ button {
 
 /* ---------- App layout ---------- */
 .app {
-  min-height: 100%;
+  /* Fill the small-viewport height so the board can size to fit; allow scroll
+     only as a safety net so nothing is ever clipped out of reach. */
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right))
-    max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  overflow-y: auto;
+  padding: max(0.6rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right))
+    max(0.6rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
 }
 
 /* ---------- HUD ---------- */
@@ -82,20 +86,37 @@ button {
 /* ---------- Stage / Board ---------- */
 .stage {
   flex: 1;
+  min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(1rem, 4vh, 2rem);
+  gap: clamp(0.75rem, 2.5vh, 1.5rem);
 }
 
+/*
+ * The board sizes a single card to the largest 3:4 tile that fits BOTH the
+ * available width and the available height. `--reserve` is the vertical space
+ * left for the HUD, the preview CTA and paddings, so the whole screen fits
+ * without clipping. Layout variables are overridden per breakpoint below.
+ */
 .board {
+  --cols: 4;
+  --rows: 3;
+  --reserve: 13.5rem;
+  --avail-w: min(94vw, 760px);
+  --avail-h: calc(100svh - var(--reserve));
+  --card-by-w: calc((var(--avail-w) - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  --card-by-h: calc(
+    ((var(--avail-h) - (var(--rows) - 1) * var(--gap)) / var(--rows)) * 3 / 4
+  );
+  --card: max(56px, min(var(--card-by-w), var(--card-by-h)));
+
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--cols), var(--card));
+  justify-content: center;
   gap: var(--gap);
-  /* Board is ~square in landscape; bound by both viewport axes. */
-  width: min(94vw, 82vh, 720px);
 }
 
 /* ---------- Card ---------- */
@@ -303,19 +324,13 @@ button {
   }
 }
 
-/* ---------- Responsive: portrait reflows to 3 columns x 4 rows ---------- */
-@media (orientation: portrait) {
+/* ---------- Responsive: portrait / narrow reflows to 3 columns x 4 rows ---------- */
+@media (orientation: portrait), (max-width: 540px) {
   .board {
-    grid-template-columns: repeat(3, 1fr);
-    width: min(92vw, 52vh, 460px);
-  }
-}
-
-/* Narrow phones, regardless of orientation. */
-@media (max-width: 480px) {
-  .board {
-    grid-template-columns: repeat(3, 1fr);
-    width: min(92vw, 52vh, 460px);
+    --cols: 3;
+    --rows: 4;
+    --reserve: 12.5rem;
+    --avail-w: min(92vw, 460px);
   }
 }
 

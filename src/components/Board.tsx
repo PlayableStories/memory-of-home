@@ -1,3 +1,4 @@
+import { content } from '../content'
 import type { Card } from '../game/types'
 import { CardView } from './CardView'
 
@@ -9,7 +10,7 @@ interface BoardProps {
 
 export function Board({ cards, inputLocked, onSelect }: BoardProps) {
   return (
-    <div className="board" role="grid" aria-label="Memory board">
+    <div className="board" role="grid" aria-label={content.ui.boardLabel}>
       {cards.map((card) => (
         <CardView
           key={card.id}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { content } from './content'
 import type { Card, MatchInfo, Phase } from './game/types'
 import { createDeck } from './game/deck'
 import { allMatched, evaluate, hasValidPair, shuffle } from './game/logic'
@@ -7,7 +8,7 @@ import { Hud } from './components/Hud'
 import { StoryOverlay } from './components/StoryOverlay'
 import { EndScreen } from './components/EndScreen'
 
-const TOTAL_PAIRS = 6
+const TOTAL_PAIRS = content.deck.length / 2
 const REVEAL_MATCH_MS = 700
 const REVEAL_MISS_MS = 1050
 
@@ -112,11 +113,9 @@ export default function App() {
 
         {phase === 'preview' && (
           <div className="preview-cta">
-            <p className="preview-cta__text">
-              This is everything, while you still hold it.
-            </p>
+            <p className="preview-cta__text">{content.previewCaption}</p>
             <button type="button" className="button" onClick={startGame}>
-              Start remembering
+              {content.startButton}
             </button>
           </div>
         )}

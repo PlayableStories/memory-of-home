@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { content } from '../content'
 import type { MatchInfo } from '../game/types'
 import { storyFor } from '../game/stories'
 
@@ -29,7 +30,7 @@ export function StoryOverlay({ match, onDismiss }: StoryOverlayProps) {
           <p key={i}>{line}</p>
         ))}
       </div>
-      <p className="overlay__hint">tap, or press space, to continue</p>
+      <p className="overlay__hint">{content.ui.storyContinueHint}</p>
     </div>
   )
 }

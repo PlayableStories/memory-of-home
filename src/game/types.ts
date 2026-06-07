@@ -1,12 +1,9 @@
-export type ObjectType =
-  | 'house'
-  | 'trees'
-  | 'dog'
-  | 'table'
-  | 'suitcase'
-  | 'photobook'
+import { content } from '../content'
 
-export type ColourType = 'yellow' | 'blue' | 'red' | 'grey'
+/** Object / colour ids are derived from `content.ts` — edit the deck there. */
+export type ObjectType = (typeof content.objects)[number]['id']
+
+export type ColourType = (typeof content.colours)[number]['id']
 
 export type CardState = 'faceup' | 'facedown' | 'matched'
 

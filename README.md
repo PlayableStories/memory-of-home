@@ -91,15 +91,49 @@ npm run preview    # serve the production build locally
 
 ```
 src/
+  content.ts           # 📝 all player text + the deck live here
+  theme.css            # 🎨 all visuals (palette, card colours, fonts) live here
   App.tsx              # game state machine: preview -> playing -> story -> end
   game/
-    types.ts           # Card, Phase, MatchKind, MatchInfo
-    deck.ts            # the 12-card deck + colour palette
-    stories.ts         # per-object & per-colour story fragments (editable)
-    logic.ts           # shuffle, match evaluation, dead-end detection
+    types.ts           # Card, Phase, MatchKind, MatchInfo (ids derived from content)
+    deck.ts            # builds the deck + labels from content.ts
+    stories.ts         # picks the story fragment for a match from content.ts
+    logic.ts           # shuffle, match evaluation, dead-end detection (the mechanic)
   components/          # Board, CardView, StoryOverlay, EndScreen, Hud
   icons/               # 6 inline SVG object icons
   styles.css           # layout, flip/fade animations, responsive rules
+scripts/
+  validate-content.ts  # checks content.ts is consistent + playable
+  test-logic.ts        # matching-mechanic smoke tests
+```
+
+## Fork it
+
+Memory of Home isn't just a game — it's a template for **memory-as-storytelling**. The
+partial-matching mechanic (match on shared object *or* colour, reveal a fragment) can carry
+all kinds of stories: a childhood street, a relationship, a lost language. Two paths to make
+it yours:
+
+### Level 1 — Re-skin (text and visuals)
+Keep the mechanic, swap the theme. Edit two files: **`src/content.ts`** for all text and the
+deck, **`src/theme.css`** for all visuals (plus the object icons in `src/icons/index.tsx`).
+No game-engine code. A `npm run validate` script checks your re-skin stays consistent.
+
+→ See **[FORKING.md](./FORKING.md)** for the full re-skin guide.
+
+### Level 2 — Rebuild from scratch with AI
+Recreate the game on a different stack — Next.js, Vue, Svelte, native mobile, whatever —
+using an AI code builder (Replit Agent, Bolt.new, Lovable, v0.app, Cursor, Claude Code). The
+reference prompt is self-contained and asks the AI to confirm the theme and mechanics with
+you before writing code.
+
+→ See **[REFERENCE_PROMPT.md](./REFERENCE_PROMPT.md)** for the prompt and platform notes.
+
+## Validation
+
+```bash
+npm run validate     # content.ts schema + deck/theme cross-refs
+npm run test         # matching-mechanic smoke tests
 ```
 
 ## Scope

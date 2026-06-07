@@ -1,48 +1,103 @@
 # Memory of Home
 
-A short memory-pairing game prototype exploring whether a memory mechanic can be a
-way of **storytelling**.
-
-Unlike a classic memory game, two cards match if they share **either** the same
-*object* **or** the same *colour* — they don't have to be identical. Each match reveals
-a fragmented memory of a place once called home, encoding the core idea:
+A short memory-pairing game prototype exploring whether a **memory mechanic can be a way
+of storytelling**.
 
 > A memory can be true without being complete.
 
-## The mechanic
+Unlike a classic memory game, two cards match if they share **either** the same *object*
+**or** the same *colour* — they don't have to be identical. Each match reveals a fragmented
+memory of a place once called home.
 
-- 12 cards: 6 objects (house, trees, dog, dining table, suitcase, photobook) ×
-  4 colours (yellow, blue, red, grey).
-- **Object match** → "I remember the form, not the feeling."
-- **Colour match** → "I remember the feeling, not where it belonged."
-- The game opens with all cards face up (the moment before memory fades), then you
-  start remembering and they turn face down.
-- Matched pairs are removed and a short story fragment appears.
-- It ends when everything is matched — or gracefully, if the last cards can no longer
-  connect: *"You remembered what you could."*
+---
+
+## The idea
+
+In a normal memory game, matching means remembering *correctly*. In **Memory of Home**,
+matching means remembering *partially*. You might recall the physical form of something, or
+the feeling attached to it — but not necessarily both. That gap is the point: the mechanic
+itself expresses how memory fades unevenly.
+
+- **Object match** (same object, different colour) → *you remember the form, not the feeling.*
+- **Colour match** (same colour, different object) → *you remember the feeling, not where it belonged.*
+
+This prototype exists to test the core mechanic, pacing, and emotional payoff of partial
+matching — not to ship the final narrative. See **[GDD.md](./GDD.md)** for the full design
+document and **[DEVLOG.md](./DEVLOG.md)** for the development journal.
+
+## Game design at a glance
+
+- **12 cards** = **6 objects** (house, trees, pet dog, dining table, suitcase, photobook)
+  × **4 colours** (yellow, blue, red, grey).
+- Each object appears twice; each colour appears three times — so both kinds of match are
+  always possible at the start.
+- Colours carry emotional tone: **yellow** warmth/family, **blue** distance/sadness,
+  **red** love/conflict, **grey** forgetting/absence.
+- No score, timer, or fail state. *The game is about remembering, not winning.*
+
+See the [GDD](./GDD.md) for the full card list, story fragments, and design questions.
+
+## How to play
+
+1. **Preview** — the game opens with all 12 cards face up. Take as long as you like; this
+   is everything, while you still hold it.
+2. Click **Start remembering** — the cards turn face down.
+3. **Pick two cards.** They match if they share the **same object** *or* the **same colour**
+   — they don't have to be identical.
+4. On a match, a short **memory fragment** appears (tap, or press **Space / Enter**, to
+   continue), and the pair is removed.
+5. On a miss, the cards flip back over.
+6. The game ends when everything is matched — or gracefully, if the remaining cards can no
+   longer connect: *"You remembered what you could."* Then you can **Remember again**.
+
+**Controls:** mouse / touch first; **Space** or **Enter** also dismiss a story screen.
 
 ## Tech
 
-Vite + React + TypeScript. No runtime dependencies beyond React.
+- **Vite + React + TypeScript.** No runtime dependencies beyond React.
+- Responsive layout: 4×3 grid on desktop/landscape, 3×4 in portrait; cards scale to fit
+  the viewport, with touch-friendly targets and safe-area support.
 
-## Running locally
+## How to install & run
 
-Requires Node 24 (see `.nvmrc`).
+Requires **Node 24** (pinned in [`.nvmrc`](./.nvmrc)).
 
 ```bash
-nvm use            # picks up .nvmrc -> Node 24
-npm install
-npm run dev        # open the printed localhost URL
-npm run dev -- --host   # also expose on your local network (e.g. to test on a phone)
+nvm use            # switches to Node 24 per .nvmrc
+npm install        # install dependencies
 ```
+
+### Develop
+
+```bash
+npm run dev              # start the dev server, then open the printed localhost URL
+npm run dev -- --host    # also expose on your local network (e.g. to test on a phone)
+```
+
+### Build
 
 ```bash
 npm run build      # type-check + production bundle into dist/
-npm run preview    # preview the production build
+npm run preview    # serve the production build locally
+```
+
+## Project structure
+
+```
+src/
+  App.tsx              # game state machine: preview -> playing -> story -> end
+  game/
+    types.ts           # Card, Phase, MatchKind, MatchInfo
+    deck.ts            # the 12-card deck + colour palette
+    stories.ts         # per-object & per-colour story fragments (editable)
+    logic.ts           # shuffle, match evaluation, dead-end detection
+  components/          # Board, CardView, StoryOverlay, EndScreen, Hud
+  icons/               # 6 inline SVG object icons
+  styles.css           # layout, flip/fade animations, responsive rules
 ```
 
 ## Scope
 
-This is a prototype to test the core mechanic, pacing, and emotional payoff of partial
-matching. It intentionally excludes the final narrative, visual abstraction system,
-world map, levels, and save/load — see the GDD for details.
+This is a prototype. It intentionally excludes the final narrative, the
+detailed-to-abstract visual transformation, the world map, multiple levels, and save/load.
+Those belong to later phases — see the [GDD](./GDD.md).

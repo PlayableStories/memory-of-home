@@ -9,6 +9,8 @@ Unlike a classic memory game, two cards match if they share **either** the same 
 **or** the same *colour* — they don't have to be identical. Each match reveals a fragmented
 memory of a place once called home.
 
+![The preview board: twelve cards face up, each an object on a coloured background](./docs/preview.png)
+
 ---
 
 ## The idea
@@ -20,6 +22,10 @@ itself expresses how memory fades unevenly.
 
 - **Object match** (same object, different colour) → *you remember the form, not the feeling.*
 - **Colour match** (same colour, different object) → *you remember the feeling, not where it belonged.*
+
+Each match surfaces a short fragment — the storytelling payoff of remembering only one part:
+
+![A story fragment after a match: "I remember packing. I don't remember deciding."](./docs/story.png)
 
 This prototype exists to test the core mechanic, pacing, and emotional payoff of partial
 matching — not to ship the final narrative. See **[GDD.md](./GDD.md)** for the full design
